@@ -1,0 +1,29 @@
+<div class="grid-container">
+  <div class="grid-header">
+    <span class="grid-label">Matriz ADN {{ grid.length }}x{{ grid.length }}</span>
+    <div class="legend">
+      @if (analysis.sequences.length > 0) {
+        @for (seq of analysis.sequences; track $index) {
+          <span class="legend-item" [class]="'legend-' + $index">
+            {{ seq.base }}×4 {{ seq.direction | titlecase }}
+          </span>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="dna-grid" [style.grid-template-columns]="'repeat(' + grid.length + ', 1fr)'">
+    @for (row of grid; track trackByIndex($index)) {
+      @for (cell of row; track trackByIndex($index)) {
+        <div
+          class="cell"
+          [ngClass]="getCellClass(cell)"
+          [attr.data-direction]="cell.direction"
+          [title]="cell.isHighlighted ? ('Secuencia ' + (cell.sequenceIndex + 1) + ' - ' + cell.direction) : cell.base"
+        >
+          <span class="cell-base">{{ cell.base }}</span>
+        </div>
+      }
+    }
+  </div>
+</div>

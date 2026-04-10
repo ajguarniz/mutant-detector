@@ -1,0 +1,96 @@
+<div class="app-wrapper">
+  <!-- Background decorative elements -->
+  <div class="bg-helix" aria-hidden="true">
+    <div class="helix-strand strand-1"></div>
+    <div class="helix-strand strand-2"></div>
+  </div>
+
+  <main class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <path d="M13 10c0 5 4 5 4 10s-4 5-4 10M27 10c0 5-4 5-4 10s4 5 4 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="15" x2="27" y2="15" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1"/>
+          <line x1="13" y1="20" x2="27" y2="20" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1"/>
+          <line x1="13" y1="25" x2="27" y2="25" stroke="currentColor" stroke-width="1" stroke-dasharray="2 1"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="app-title">Mutant<span class="title-accent">DNA</span></h1>
+        <p class="app-subtitle">Detector de Secuencias Mutantes · Análisis de ADN</p>
+      </div>
+    </header>
+
+    <!-- Main layout -->
+    <div class="main-layout">
+
+      <!-- Left panel: Input -->
+      <section class="panel panel-input">
+        <div class="panel-header">
+          <span class="panel-step">01</span>
+          <h2 class="panel-title">Secuencia de ADN</h2>
+          <p class="panel-desc">Ingresa cada fila de la matriz NxN. Solo se permiten las bases: A, T, C, G</p>
+        </div>
+        <app-dna-input (analyze)="onAnalyze($event)" />
+      </section>
+
+      <!-- Right panel: Results -->
+      <section class="panel panel-results">
+        <div class="panel-header">
+          <span class="panel-step">02</span>
+          <h2 class="panel-title">Diagnóstico</h2>
+          <p class="panel-desc">Resultado del análisis de secuencias mutantes</p>
+          @if (analysis) {
+            <button class="reset-btn" (click)="reset()" title="Nuevo análisis">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                <path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H3.989a.75.75 0 00-.75.75v4.242a.75.75 0 001.5 0v-2.43l.31.31a7 7 0 0011.712-3.138.75.75 0 00-1.449-.39zm1.23-3.723a.75.75 0 00.219-.53V2.929a.75.75 0 00-1.5 0V5.36l-.31-.31A7 7 0 003.239 8.188a.75.75 0 101.448.389A5.5 5.5 0 0113.89 6.11l.311.31h-2.432a.75.75 0 000 1.5h4.243a.75.75 0 00.53-.219z" clip-rule="evenodd"/>
+              </svg>
+              Nuevo análisis
+            </button>
+          }
+        </div>
+
+        @if (!analysis && !analysisError) {
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="24" cy="24" r="22" stroke-dasharray="5 3"/>
+                <path d="M18 14c0 6 4 6 4 10s-4 4-4 10M30 14c0 6-4 6-4 10s4 4 4 10" stroke-linecap="round"/>
+                <line x1="18" y1="19" x2="30" y2="19" stroke-dasharray="2 2"/>
+                <line x1="18" y1="24" x2="30" y2="24" stroke-dasharray="2 2"/>
+                <line x1="18" y1="29" x2="30" y2="29" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <p class="empty-text">Ingresa una secuencia de ADN para iniciar el análisis</p>
+          </div>
+        }
+
+        @if (analysisError) {
+          <div class="error-state">
+            <p>{{ analysisError }}</p>
+          </div>
+        }
+
+        @if (analysis) {
+          <div class="results-content">
+            <app-dna-result [analysis]="analysis" />
+
+            <div class="grid-section">
+              <app-dna-grid [analysis]="analysis" />
+            </div>
+          </div>
+        }
+
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>MutantDNA · Prueba Técnica</span>
+    </footer>
+
+  </main>
+</div>
